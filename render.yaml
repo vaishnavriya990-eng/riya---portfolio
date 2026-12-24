@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: riya-vaishnav-portfolio
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /api/health
+    envVars:
+      - key: CONTACT_RECIPIENT
+        value: vaishnavriya990@gmail.com
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
