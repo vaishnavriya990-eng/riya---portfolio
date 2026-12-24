@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #07111f;
+  --bg-secondary: #0b1728;
+  --bg-card: #101f33;
+  --accent-primary: #22d3ee;
+  --accent-secondary: #38bdf8;
+  --text-main: #f8fafc;
+  --text-secondary: #94a3b8;
+  --border-subtle: rgba(34, 211, 238, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  overflow-x: hidden;
+  line-height: 1.65;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Space Grotesk', 'Poppins', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07111f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(34, 211, 238, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.45);
+}
+
+/* Focus Visible Accessibility */
+:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 3px;
+}
+
+@layer utilities {
+  .glass-card {
+    background: linear-gradient(
+      145deg,
+      rgba(16, 31, 51, 0.78),
+      rgba(11, 23, 40, 0.88)
+    );
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(34, 211, 238, 0.15);
+  }
+
+  .glass-card-hover {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.35s ease,
+      box-shadow 0.35s ease;
+  }
+
+  .glass-card-hover:hover {
+    border-color: rgba(34, 211, 238, 0.4);
+    box-shadow: 0 12px 36px -12px rgba(34, 211, 238, 0.2);
+  }
+
+  .text-gradient-cyan {
+    background: linear-gradient(135deg, #f8fafc 0%, #22d3ee 55%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .accent-gradient-cyan {
+    background: linear-gradient(135deg, #22d3ee 0%, #38bdf8 100%);
+  }
+
+  .tech-grid-bg {
+    background-size: 48px 48px;
+    background-image:
+      linear-gradient(to right, rgba(34, 211, 238, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(34, 211, 238, 0.045) 1px, transparent 1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
